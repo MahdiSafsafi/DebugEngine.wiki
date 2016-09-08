@@ -1,0 +1,97 @@
+# Getting started
+## First step:
+Before you start using DebugEngine features, you need to make sure that your **Delphi generates detailed map file for your application**. This map file contains a lot of useful information such as segments,units,symbols info. DebugEngine needs those information in order to work correctly.
+Open your project, and select ```Project->Options->Delphi Compiler->Linking```. Then select your target (x64 or x86-32) and finally make the “Map file” option points to “**Detailed**” and press the Ok button.
+
+![](https://github.com/MahdiSafsafi/DebugEngine/blob/master/Snapshot/map_gen.PNG)
+
+Now, each time you compile your application, Delphi will generate a detailed map file associated with your project. From that point, DebugEngine will take the control and it will convert this map (Delphi map file) to it’s file format called “**SMAP**”.
+The SMAP file is a binary format of Delphi map file. It’s well structured, small in size and parssed very faster comparable to the original map (Delphi map).
+
+## Linking smap file into your executable:
+DebugEngine can load map file from different location:
+- Disk.
+- Resource.
+- Section.
+
+If you want to link smap file inside your application, use “DD.exe” command line tool.
+
+## Using DD command line tool:
+**Usage**: ```DD [Command][Options][AppFile,MapFile]```
+
+**Command**:
+- -h = Display help.
+- -c = Convert Delphi map to smap file format.
+- -i = Insert debug info (smap) into the target application.
+- -r = Remove Delphi debug info from the target application.
+
+**Options**:
+- -p = Compress the smap file.
+- -s = If possible, insert debug info into a new section.
+
+**AppFile** = Executable file.
+
+**MapFile** = If the command is ```-c``` then this should be a Delphi map file. If the ```-i``` is used then it should be a SMAP file.
+
+**Example**:
+
+Conver Delphi map to smap file: ```DD -c -p "MyApp.map"```
+
+Inserting debug info: ```DD -i "MyApp.exe" "MyApp.smap"```
+
+## How DebugEngine is structured ?
+DebugEngine is splitted into units. Each unit performs specified job.
+
+- **DebugEngine.Core**: This is the DebugEngine core.
+- **DebugEngine.DebugInfo**: Contains map converter,map parser, and address info function. You will find everything related to Delphi map and SMAP file here.
+- **DebugEngine.DebugUtils**: Contains functions to insert, remove and restore debug info.
+- **DebugEngine.AsmRegUtils**: Low level registers snapshot functions and vector registers representation.
+- **DebugEngine.Trace**: Stack trace. Read more about this topic on Wiki.
+- **DebugEngine.Disasm**: Useful disasm routines.
+- **DebugEngine.MemoryHack**: String detection.
+- **DebugEngine.PeUtils**: Functions related to PE file format.
+- **DebugEngine.HookException**: Integrate DebugEngine stack trace into Delphi.
+If you use this unit into your project, you will be able to get a stack trace when error happens.
+
+## Getting address information:
+Use ```GetAddressInfo``` function to get symbol address, name and its line number.
+```
+function GetAddressInfo(Address: Pointer; out Info: TAddressInfo; const Mask: TAddressInfoMask = aimNone): Boolean;
+```
+- Address = Addres to obtain information on.
+- Info = Info record output for the specified address.
+- Mask = Query only specified info.This is very useful when processing too many address. It boosts function's speed. It could be one of this:
+  - **aimNone** = No mask will be applied. GetAddressInfo function will query all info :
+    - SymbolAddress.
+    - SymbolName.
+    - UnitName.
+    - DebugSource.
+    - LineNumber.
+    - SourceLocation.
+  - **aimAddress** = GetAddressInfo function will only query:
+    - SymbolAddress.
+    - DebugSource.
+  - **aimSymbolName** =  GetAddressInfo function will only query:
+    - SymbolAddress.
+    - SymbolName.
+    - UnitName.
+    - DebugSource.
+   
+## Using DebugEngine stack trace when error occurs:
+All what you need to do is to include ```DebugEngine.HookException``` unit into your project. And each time an error occurs, you will be able to get the stack trace from the point where the error occurred.
+```
+uses 
+  DebugEngine.HookException;
+
+{...}
+
+procedure Foo;
+begin
+  try
+    DoSomething;
+  except
+    on E: Exception do
+      ShowMessage(E.StackTrace);
+  end;
+end;
+```
