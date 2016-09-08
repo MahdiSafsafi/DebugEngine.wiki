@@ -46,7 +46,7 @@ DebugEngine is splitted into units. Each unit performs specified job.
 - **DebugEngine.DebugInfo**: Contains map converter,map parser, and address info function. You will find everything related to Delphi map and SMAP file here.
 - **DebugEngine.DebugUtils**: Contains functions to insert, remove and restore debug info.
 - **DebugEngine.AsmRegUtils**: Low level registers snapshot functions and vector registers representation.
-- **DebugEngine.Trace**: Stack trace. Read more about this topic on Wiki.
+- **DebugEngine.Trace**: Stack trace. Read more about this topic on [stack trace wiki page](https://github.com/MahdiSafsafi/DebugEngine/wiki/Stack-trace).
 - **DebugEngine.Disasm**: Useful disasm routines.
 - **DebugEngine.MemoryHack**: String detection.
 - **DebugEngine.PeUtils**: Functions related to PE file format.
