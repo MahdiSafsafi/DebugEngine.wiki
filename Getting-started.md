@@ -20,14 +20,14 @@ If you want to link smap file inside your application, use “DD.exe” command 
 **Usage**: ```DD [Command][Options][AppFile,MapFile]```
 
 **Command**:
-- -h = Display help.
-- -c = Convert Delphi map to smap file format.
-- -i = Insert debug info (smap) into the target application.
-- -r = Remove Delphi debug info from the target application.
+- **-h** = Display help.
+- **-c** = Convert Delphi map to smap file format.
+- **-i** = Insert debug info (smap) into the target application.
+- **-r** = Remove Delphi debug info from the target application.
 
 **Options**:
-- -p = Compress the smap file.
-- -s = If possible, insert debug info into a new section.
+- **-p** = Compress the smap file.
+- **-s** = If possible, insert debug info into a new section. If it's not possible, debug info will be inserted into application's resource.
 
 **AppFile** = Executable file.
 
