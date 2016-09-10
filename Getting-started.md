@@ -95,3 +95,45 @@ begin
   end;
 end;
 ```
+
+## Disasm and comment function:
+If you plan to use this feature, you need first to update [UnivDisasm.Config.inc](https://github.com/MahdiSafsafi/DebugEngine/blob/master/Common/UnivDisasm/Config.inc) file and tell UnivDisasm that you need display feature (```Define NEED_DISPLAY```). By default, I turned this option off just for optimization. So if you are going to use Disasm and comment feature, you should enable it again.
+
+```
+function DisasmAndCommentFunction(FunctionStartAddress: Pointer; var FunctionEndAddress: Pointer; CallBackFunction: TDisasmCallBack; UserData: Pointer)
+  : Boolean;
+```
+- FunctionStartAddress = Function address that you want to disasm.
+- FunctionEndAddress = End address where the disasm will stop. If not specified, UnivDisasm will break on the first ```ret```instruction.
+- CallBackFunction = A pointer to ```TDisasmCallBack``` function. This function will be called by ```DisasmAndCommentFunction``` each time it decodes an instruction.
+- UserData = Optional data to pass to CallBackFunction function.
+
+**Example**:
+```
+
+procedure DisasmCallBack(var Info: TDisasmInfo; UserData: Pointer);
+var
+  S: String;
+begin
+  with TMemo(UserData).Lines, Info do
+  begin
+    S := Format('[$%p]:    %s', [Address, InstStr]);
+    if not comment.IsEmpty then
+      S := S + '    ; ' + comment;
+    Add(S);
+  end;
+end;
+
+var
+  P: Pointer;
+begin
+  P := nil;
+  {LogMem = TMemo}
+  LogMem.Clear;
+  LogMem.Lines.BeginUpdate;
+  try
+    DisasmAndCommentFunction(@TMain.BtnLegRegSnapClick, P, DisasmCallBack, LogMem);
+  finally
+    LogMem.Lines.EndUpdate;
+  end;
+```
