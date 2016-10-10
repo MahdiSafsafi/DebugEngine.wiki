@@ -77,6 +77,30 @@ function GetAddressInfo(Address: Pointer; out Info: TAddressInfo; const Mask: TA
     - UnitName.
     - DebugSource.
    
+## Getting address of symbol:
+Use ```GetSymbolAddress``` function to get address of symbol.
+
+```function GetSymbolAddress(ModuleHandle: THandle; const UnitName, SymbolName: string): Pointer;```
+- ModuleHandle = Module handle where the symbol is located. If you pass zero (0), the function will use the current module handle.
+- UnitName = Optional, unit name where the symbol was declared. This is useful when many units declare the same symbol.
+- SymbolName = symbol name.
+- Return value = If the function succeeds, the return value is the address of the symbol. Otherwise it returns nil.
+
+**Example:**
+```
+var
+  P: Pointer;
+begin
+  { Private variable System.MemoryManager }
+  P := GetSymbolAddress(0, 'System', 'MemoryManager');
+  { Private method System.SetExceptionHandler }
+  P := GetSymbolAddress(0, '', 'SetExceptionHandler'); 
+  { Protected method TCustomForm.CloseModal } 
+  P := GetSymbolAddress(0, '', 'TCustomForm.CloseModal');
+  { Windows api }
+  P := GetSymbolAddress(GetModuleHandle(user32), '', 'MessageBoxA');
+end;
+```
 ## Using DebugEngine stack trace when error occurs:
 All what you need to do is to include ```DebugEngine.HookException``` unit into your project. And each time an error occurs, you will be able to get the stack trace from the point where the error occurred.
 ```
