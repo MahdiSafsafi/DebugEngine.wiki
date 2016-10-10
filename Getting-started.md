@@ -80,7 +80,9 @@ function GetAddressInfo(Address: Pointer; out Info: TAddressInfo; const Mask: TA
 ## Getting address of symbol:
 Use ```GetSymbolAddress``` function to get address of symbol.
 
-```function GetSymbolAddress(ModuleHandle: THandle; const UnitName, SymbolName: string): Pointer;```
+```
+function GetSymbolAddress(ModuleHandle: THandle; const UnitName, SymbolName: string): Pointer;
+```
 - ModuleHandle = Module handle where the symbol is located. If you pass zero (0), the function will use the current module handle.
 - UnitName = Optional, unit name where the symbol was declared. This is useful when many units declare the same symbol.
 - SymbolName = symbol name.
