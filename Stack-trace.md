@@ -9,7 +9,7 @@ This is very easy to implement, fast and very accurate ! All calls are often pro
 ### How frames stack trace works ?
 If the called function has a stack frame, it will put (store) the previous frame into the stack and uses the ebp register instead of esp register to access the stack (read/write). 
 Let’s take a quick example:
-```
+```pas
 function Foo(Params):ReturnType;
 asm
   push ebp // Store previous frame into the stack.
@@ -36,7 +36,7 @@ In Foo function, the first instruction is ```push ebp```, the CPU will store the
 Well, like a call instruction a ```ret``` instruction is a single instruction of two packed instruction ```pop``` and ```jmp``` instruction. Before returning to caller function, the CPU will first pop up (remove the return address from the stack) and then it will jump to that address. Note that if the calling convention is _stdcall_, the CPU will also remove function's parameters from the stack after returning to the caller function.
    
 Now, let’s talk about accessing frames ! Luckily, ebp frames are sequenced, thus all what we need to do is reading ebp register, finding the first frame and then walking through all those frames and finally collecting return address. A frame remains on the stack and has the following architecture:
-```
+```pas
 TFrame = record
   CallerFrame : Pointer ;// The caller frame.
   ReturnAddress: Pointer; // After the ret instruction is executed , the CPU will execute this address.
@@ -54,7 +54,7 @@ Now, what are the inconvenience ? Well, it’s about filtering the valid calls !
 The stack contains a lot of data, functions params and locals data, data related to 
 ```try … finally/except``` blocks, and return addresses of sibling calls. The problem is that a lot of those data resemble to valid calls but in fact they are fake calls !
 Consider this example:
-```
+```pas
 Procedure Foo;
 Begin
 
@@ -70,7 +70,7 @@ end;
 ```Ptr``` is stored into the stack because it’s local variable and its value is a pointer to Foo function. When tracing the stack, the address of Foo function will appear and we may get confused whether it’s a valid call or not.
 
 A second example:
-```
+```pas
 Procedure DoSomething;
 begin
   Foo;
@@ -125,7 +125,7 @@ If you have a good disasm library, you may be able to implement a function to em
 ### Unwinding the stack:
 What do we mean by unwinding ? Popping garbage data out of the stack. Data could be function’s locals or params data …
 See this example:
-```
+```pas
 procedure Foo;
 var
   P: array [0 .. 4] of Pointer;
@@ -138,18 +138,18 @@ end;
 ```P```  is a local variable and it will be accessible only through the stack because it’s a local variable and all local variables live in the stack opposite to global variables which are located in the process heap.
 When tracing, it happens that some of those data are similar to valid return address because they contain valid code location and that’s why we will have a no clean stack trace if we don’t eliminate them. Now how we could remove them from the stack ? As I said before: By unwinding the stack !
 If you disasm Foo function, you will have something like this:
-```
+```asm
   {x86-32}
   push ebp
   mov ebp,esp
-  add esp,-$18 // <=== Reverse $18 (24) byte in the stack.
+  add esp,-$18 ; <=== Reverse $18 (24) byte in the stack.
  
- {$18 = 24 (decimal) = Locals size.
-  P: array [0 .. 4] of Pointer; <= 5 * SizeOf(Pointer) = 20
-  +
-  P1: Pointer; 4 byte.
-  ------------------------------------------------------------
-  24 = $18.}
+  ; $18 = 24 (decimal) = Locals size.
+  ; P: array [0 .. 4] of Pointer; <= 5 * SizeOf(Pointer) = 20
+  ; +
+  ; P1: Pointer; 4 byte.
+  ; ------------------------------------------------------------
+  ; 24 = $18.
 
   mov [ebp-$04],$005c9ac8
   mov eax,[ebp-$04]
@@ -182,7 +182,7 @@ The easy way to use DebugEngine’s stack trace is calling ```StackTrace``` func
 
 ## Getting stack info:
 You can use ```GetStackInfo``` function to get current thread stack info or you can fill StackInfo record with your customized info.
-```
+```pas
 var
   StackInfo: TStackInfo;
 begin
@@ -223,7 +223,7 @@ Use ```Options``` property to set up stack trace options. You can combine all of
 _**Note**_: ”*” means default option.
 
 ## Example:
-```
+```pas
 var
   I: Integer;
   StackInfo: TStackInfo;
