@@ -55,7 +55,7 @@ If you use this unit into your project, you will be able to get a stack trace wh
 
 ## Getting address information:
 Use ```GetAddressInfo``` function to get symbol address, name and its line number.
-```
+```pas
 function GetAddressInfo(Address: Pointer; out Info: TAddressInfo; const Mask: TAddressInfoMask = aimNone): Boolean;
 ```
 - Address = Addres to obtain information on.
@@ -80,7 +80,7 @@ function GetAddressInfo(Address: Pointer; out Info: TAddressInfo; const Mask: TA
 ## Getting address of symbol:
 Use ```GetSymbolAddress``` function to get address of symbol.
 
-```
+```pas
 function GetSymbolAddress(ModuleHandle: THandle; const UnitName, SymbolName: string): Pointer;
 ```
 - ModuleHandle = Module handle where the symbol is located. If you pass zero (0), the function will use the current module handle.
@@ -89,7 +89,7 @@ function GetSymbolAddress(ModuleHandle: THandle; const UnitName, SymbolName: str
 - Return value = If the function succeeds, the return value is the address of the symbol. Otherwise it returns nil.
 
 **Example:**
-```
+```pas
 var
   P: Pointer;
 begin
@@ -105,7 +105,7 @@ end;
 ```
 ## Using DebugEngine stack trace when error occurs:
 All what you need to do is to include ```DebugEngine.HookException``` unit into your project. And each time an error occurs, you will be able to get the stack trace from the point where the error occurred.
-```
+```pas
 uses 
   DebugEngine.HookException;
 
@@ -125,7 +125,7 @@ end;
 ## Disasm and comment function:
 If you plan to use this feature, you need first to update [UnivDisasm.Config.inc](https://github.com/MahdiSafsafi/DebugEngine/blob/master/Common/UnivDisasm/Config.inc) file and tell UnivDisasm that you need display feature (```Define NEED_DISPLAY```). By default, I turned this option off just for optimization. So if you are going to use Disasm and comment feature, you should enable it again.
 
-```
+```pas
 function DisasmAndCommentFunction(FunctionStartAddress: Pointer; var FunctionEndAddress: Pointer; CallBackFunction: TDisasmCallBack; UserData: Pointer)
   : Boolean;
 ```
@@ -135,8 +135,7 @@ function DisasmAndCommentFunction(FunctionStartAddress: Pointer; var FunctionEnd
 - UserData = Optional data to pass to CallBackFunction function.
 
 **Example**:
-```
-
+```pas
 procedure DisasmCallBack(var Info: TDisasmInfo; UserData: Pointer);
 var
   S: String;
