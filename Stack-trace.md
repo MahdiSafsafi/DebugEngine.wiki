@@ -203,7 +203,7 @@ Note that stCombined is the default method for trace. And I strongly recommend t
 
 ## Enabling or disabling stack filter:
 Use ```Filter``` property to enable or disable the filter.
-```
+```pas
   StackTrace.Filter := True; // Enable filter.
 ```
 ## Setting filter options:
