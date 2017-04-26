@@ -1,9 +1,14 @@
 # Getting started
 ## First step:
 Before you start using DebugEngine features, you need to make sure that your **Delphi generates detailed map file for your application**. This map file contains a lot of useful information such as segments,units,symbols info. DebugEngine needs those information in order to work correctly.
-Open your project, and select ```Project->Options->Delphi Compiler->Linking```. Then select your target (x64 or x86-32) and finally make the “Map file” option points to “**Detailed**” and press the Ok button.
 
-![](https://github.com/MahdiSafsafi/DebugEngine/blob/master/Snapshot/map_gen.PNG)
+Open your project, and select ```Project->Options->Compiling->Debugging``` and make sure that “Debug information” option points to “**Debug information**”
+
+![](https://raw.githubusercontent.com/MahdiSafsafi/DebugEngine/master/Snapshot/dbg_info.png)
+
+Select ```Project->Options->Delphi Compiler->Linking```. Then select your target (x64 or x86-32) and finally make the “Map file” option points to “**Detailed**” and press the Ok button.
+
+![](https://raw.githubusercontent.com/MahdiSafsafi/DebugEngine/master/Snapshot/map_gen.PNG)
 
 Now, each time you compile your application, Delphi will generate a detailed map file associated with your project. From that point, DebugEngine will take the control and it will convert this map (Delphi map file) to it’s file format called “**SMAP**”.
 The SMAP file is a binary format of Delphi map file. It’s well structured, small in size and parssed very faster comparable to the original map (Delphi map).
