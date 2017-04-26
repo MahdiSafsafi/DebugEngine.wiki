@@ -2,11 +2,11 @@
 ## First step:
 Before you start using DebugEngine features, you need to make sure that your **Delphi generates detailed map file for your application**. This map file contains a lot of useful information such as segments,units,symbols info. DebugEngine needs those information in order to work correctly.
 
-Open your project, and select ```Project->Options->Compiling->Debugging``` and make sure that “Debug information” option points to “**Debug information**”
+Open your project, and select your "**Target**" (x64/x86 or both). Then select ```Project->Options->Compiling->Debugging``` and make sure that “Debug information” option points to “**Debug information**”
 
 ![](https://raw.githubusercontent.com/MahdiSafsafi/DebugEngine/master/Snapshot/dbg_info.png)
 
-Select ```Project->Options->Delphi Compiler->Linking```. Then select your target (x64 or x86-32) and finally make the “Map file” option points to “**Detailed**” and press the Ok button.
+Select ```Project->Options->Delphi Compiler->Linking``` and make the “Map file” option points to “**Detailed**” and press the Ok button.
 
 ![](https://raw.githubusercontent.com/MahdiSafsafi/DebugEngine/master/Snapshot/map_gen.PNG)
 
